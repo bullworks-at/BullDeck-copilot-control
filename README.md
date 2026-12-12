@@ -1,0 +1,45 @@
+# Copilot Control für BullDeck
+
+*[English version](README.en.md)*
+
+Ein Plugin im **Stream-Deck-Plugin-Format** für [BullDeck](https://github.com/bullworks-at/bulldeck): **eine Taste für Copilot**, die sich nach dem gerade aktiven Programm richtet.
+
+| Aktives Programm | Ein Druck auf die Taste |
+|---|---|
+| Word, Excel, PowerPoint, OneNote | blendet den Copilot-Bereich ein bzw. aus |
+| Outlook (klassisch und neu) | blendet den Copilot-Bereich ein bzw. aus |
+| Microsoft Edge | blendet die Copilot-Seitenleiste ein bzw. aus (notfalls per Strg+Umschalt+.) |
+| jedes andere Programm | holt die Copilot-App nach vorne bzw. startet sie; ist sie schon vorne, wird sie minimiert (einstellbar) |
+
+Die Taste zeigt oben „Copilot“ (bzw. den Anzeigetext), in der Mitte ein Symbol und unten, wohin der nächste Druck wirkt („Word“, „Outlook“, „Edge“, „App“ …). Ist der Copilot-Bereich offen, wird das Symbol blau und unten erscheint ein Balken.
+
+> Copilot Control steht in keiner Verbindung zu Microsoft. „Microsoft“, „Copilot“, „Microsoft 365“, „Edge“ und die Namen der Office-Programme sind Marken der Microsoft Corporation. Das Symbol auf der Taste ist eine eigene Zeichnung, nicht das Copilot-Logo.
+
+## Voraussetzungen
+
+- Windows 10/11, .NET 10 Runtime oder neuer.
+- Den Copilot-Bereich in Office gibt es nur mit einer passenden Lizenz (Microsoft 365 Copilot bzw. Microsoft 365 Personal/Family mit Copilot). Ohne ihn findet die Taste die Schaltfläche nicht, meldet das kurz und öffnet stattdessen die Copilot-App.
+- Das Menüband muss eingeblendet sein (die Copilot-Schaltfläche darf nicht nur im Überlauf „…“ stecken).
+
+## Funktionsweise
+
+Ein Druck auf eine BullDeck-Taste ändert das aktive Fenster nicht. Das Plugin erkennt daher am Prozess des Vordergrundfensters, wo du gerade arbeitest, und sucht dort per **Windows UI Automation** die Schaltfläche „Copilot“ (deutsch und englisch). Es löst sie aus, ohne Maus oder Tastatur zu bewegen. Beim neuen Outlook und bei Edge (Chromium/WebView2) werden die Bedienungshilfen vorher „angestupst“.
+
+Office-Updates können die Schaltfläche umbenennen. Zur Prüfung im Plugin-Ordner ausführen:
+
+```
+CopilotControl.exe probe          (Schaltflächen mit „Copilot“ im Namen)
+CopilotControl.exe probe --all    (alle Schaltflächen)
+```
+
+Danach innerhalb von 5 Sekunden in das zu prüfende Programm klicken. Das Ergebnis steht in `copilot-probe.log` neben dem Programm. Protokoll: `%LOCALAPPDATA%\bullworks-at\CopilotControl\copilot-control.log`.
+
+## Bauen und testen
+
+- **Mit BullDeck:** Liegt dieses Repository neben `BullDeck`, baut `build.bat` von BullDeck es gleich mit.
+- **Als Paket:** `pack.ps1` erzeugt `out\CopilotControl-<Version>.streamDeckPlugin` (in BullDeck über „Plugins verwalten …“ importieren).
+- **Tests:** `test.bat` (Zuordnung der Programme, Erkennung der Schaltfläche, Tastenbild).
+
+## Lizenz
+
+MIT – siehe [LICENSE](LICENSE).

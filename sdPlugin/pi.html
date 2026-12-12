@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; padding: 14px 16px; background: #2D2D2D; color: #E6E6E6; font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+  .f { margin-bottom: 12px; }
+  label.l { display: block; margin-bottom: 4px; color: #C8C8C8; }
+  select, input { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #4A4A4A; border-radius: 5px; background: #3D3D3D; color: #F0F0F0; font: inherit; }
+  .help { color: #9A9A9A; font-size: 12px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="f">
+  <div class="help">Ist <b>Word, Excel, PowerPoint, Outlook</b> (klassisch oder neu), <b>OneNote</b> oder <b>Edge</b> aktiv, blendet die Taste dort den Copilot-Bereich ein bzw. aus. Bei jedem anderen Programm öffnet sie die Copilot-App. Unten auf der Taste steht, wohin der nächste Druck wirkt.</div>
+</div>
+<div class="f">
+  <label class="l" for="appPress">Ist die Copilot-App schon vorne</label>
+  <select id="appPress">
+    <option value="minimize">Minimieren (Taste schaltet die App ein und aus)</option>
+    <option value="front">Vorne lassen</option>
+  </select>
+</div>
+<div class="f">
+  <label class="l" for="appUri">Copilot-App starten mit (optional)</label>
+  <input id="appUri" placeholder="ms-copilot:">
+  <div class="help">Leer lassen für die normale Copilot-App. Für eine andere App deren Programmpfad oder Startadresse eintragen.</div>
+</div>
+<script>
+let ws, ctx, settings = {};
+const $ = id => document.getElementById(id);
+const save = () => ws.send(JSON.stringify({ event: "setSettings", context: ctx, payload: settings }));
+function fill() { $("appPress").value = settings.appPress || "minimize"; $("appUri").value = settings.appUri || ""; }
+$("appPress").onchange = e => { settings.appPress = e.target.value; save(); };
+$("appUri").onchange = e => { settings.appUri = e.target.value.trim(); save(); };
+
+// Wird von Stream Deck / OpenDeck / BullDeck aufgerufen
+function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
+  ctx = uuid;
+  settings = JSON.parse(actionInfo).payload.settings || {};
+  fill();
+  ws = new WebSocket("ws://127.0.0.1:" + port);
+  ws.onopen = () => ws.send(JSON.stringify({ event: registerEvent, uuid }));
+  ws.onmessage = ev => { const m = JSON.parse(ev.data); if (m.event === "didReceiveSettings") { settings = m.payload.settings || {}; fill(); } };
+}
+</script>
+</body>
+</html>
