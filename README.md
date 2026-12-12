@@ -42,4 +42,4 @@ Danach innerhalb von 5 Sekunden in das zu prüfende Programm klicken. Das Ergebn
 
 ## Lizenz
 
-MIT – siehe [LICENSE](LICENSE).
+PolyForm Strict 1.0.0 – siehe [LICENSE](LICENSE), © 2026 bullworks-at. Nutzung für nicht-kommerzielle Zwecke erlaubt; Verändern und Weitergeben nicht.
