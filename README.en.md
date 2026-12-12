@@ -11,7 +11,7 @@ A plugin in the **Stream Deck plugin format** for [BullDeck](https://github.com/
 | Microsoft Edge | shows or hides the Copilot sidebar (fallback: Ctrl+Shift+.) |
 | any other program | brings the Copilot app to the front or starts it; if it is already in front, it is minimized (configurable) |
 
-The key shows "Copilot" (or the key title) at the top, an icon in the middle and at the bottom where the next press goes ("Word", "Outlook", "Edge", "App" …). While the Copilot pane is open, the icon turns blue and a bar appears.
+The key shows "Copilot" (or the key title) at the top and below it, large, the **icon of the program** the next press goes to (Word, Outlook, Edge … or the Copilot app). The plugin reads these icons at runtime from the program files on your PC – they are not shipped with it. While the Copilot pane is open, a blue bar appears at the bottom.
 
 > Copilot Control is not affiliated with Microsoft. "Microsoft", "Copilot", "Microsoft 365", "Edge" and the Office program names are trademarks of Microsoft Corporation. The key icon is an original drawing, not the Copilot logo.
 

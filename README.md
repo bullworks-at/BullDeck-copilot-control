@@ -11,7 +11,7 @@ Ein Plugin im **Stream-Deck-Plugin-Format** für [BullDeck](https://github.com/b
 | Microsoft Edge | blendet die Copilot-Seitenleiste ein bzw. aus (notfalls per Strg+Umschalt+.) |
 | jedes andere Programm | holt die Copilot-App nach vorne bzw. startet sie; ist sie schon vorne, wird sie minimiert (einstellbar) |
 
-Die Taste zeigt oben „Copilot“ (bzw. den Anzeigetext), in der Mitte ein Symbol und unten, wohin der nächste Druck wirkt („Word“, „Outlook“, „Edge“, „App“ …). Ist der Copilot-Bereich offen, wird das Symbol blau und unten erscheint ein Balken.
+Die Taste zeigt oben „Copilot“ (bzw. den Anzeigetext) und darunter groß das **Symbol des Programms**, auf das der nächste Druck wirkt (Word, Outlook, Edge … bzw. die Copilot-App). Die Symbole liest das Plugin zur Laufzeit aus den Programmdateien auf deinem PC – sie werden nicht mitgeliefert. Ist der Copilot-Bereich offen, erscheint unten ein blauer Balken.
 
 > Copilot Control steht in keiner Verbindung zu Microsoft. „Microsoft“, „Copilot“, „Microsoft 365“, „Edge“ und die Namen der Office-Programme sind Marken der Microsoft Corporation. Das Symbol auf der Taste ist eine eigene Zeichnung, nicht das Copilot-Logo.
 

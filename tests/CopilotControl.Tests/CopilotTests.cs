@@ -74,6 +74,19 @@ public class ViewTests
     }
 
     [Fact]
+    public void App_icon_replaces_name()
+    {
+        var png = Png.Encode(2, 1, [255, 0, 0, 255, 0, 0, 255, 128]);
+        Assert.Equal(new byte[] { 0x89, 0x50, 0x4E, 0x47 }, png[..4]);
+        var url = "data:image/png;base64," + Convert.ToBase64String(png);
+        var svg = KeyImages.Svg(KeyView.For(Target.Word, false, KeySettings.Parse(null), url));
+        XElement.Parse(svg);
+        Assert.Contains(url, svg);
+        Assert.DoesNotContain(">Word<", svg);
+        Assert.Contains(">Copilot<", svg);
+    }
+
+    [Fact]
     public void Svg_is_valid_and_marks_open_pane()
     {
         var open = KeyImages.Svg(new KeyView("A&B", "Word", true));
