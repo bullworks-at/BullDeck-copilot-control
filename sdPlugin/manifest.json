@@ -1,0 +1,20 @@
+{
+  "Name": "Copilot Control",
+  "Version": "1.0.0.0",
+  "Author": "bullworks-at",
+  "URL": "https://github.com/bullworks-at/BullDeck-copilot-control",
+  "Description": "Eine Taste für Copilot: in Word, Excel, PowerPoint, Outlook, OneNote und Edge den Copilot-Bereich ein- und ausblenden, sonst die Copilot-App öffnen. Kein Produkt von Microsoft.",
+  "Icon": "imgs/plugin",
+  "Category": "Copilot Control",
+  "CategoryIcon": "imgs/plugin",
+  "CodePath": "CopilotControl.exe",
+  "PropertyInspectorPath": "pi.html",
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.4" },
+  "OS": [ { "Platform": "windows", "MinimumVersion": "10" } ],
+  "Actions": [
+    { "UUID": "com.github.bullworks-at.copilotcontrol.toggle", "Name": "Copilot", "Icon": "imgs/copilot",
+      "Tooltip": "Office/Edge aktiv: Copilot-Bereich ein/aus; sonst Copilot-App öffnen", "Controllers": [ "Keypad" ],
+      "States": [ { "Image": "imgs/key-copilot", "ShowTitle": false } ] }
+  ]
+}
