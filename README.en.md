@@ -42,4 +42,4 @@ Then click into the program to check within 5 seconds. The result is written to 
 
 ## License
 
-MIT – see [LICENSE](LICENSE).
+PolyForm Strict 1.0.0 – see [LICENSE](LICENSE), © 2026 bullworks-at. Noncommercial use is permitted; modifying and redistributing are not.
