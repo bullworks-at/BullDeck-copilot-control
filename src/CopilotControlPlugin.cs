@@ -34,6 +34,7 @@ public static class CopilotControlPlugin
     // Zuletzt gesehenes Ziel (Anzeige auf der Taste)
     static Target _target = Target.App;
     static bool? _paneOpen;
+    static string? _icon;
     static IntPtr _lastWindow;
 
     public static int Main(string[] args)
@@ -156,8 +157,11 @@ public static class CopilotControlPlugin
     {
         bool any; lock (Lock) any = Contexts.Count > 0;
         if (!any || _worker.Pending > 2) return;
-        var (hwnd, proc) = Desktop.Foreground();
+        var (hwnd, proc, pid) = Desktop.ForegroundEx();
         var t = Targets.Classify(proc);
+        // Symbol des Programms, auf das der nächste Druck wirkt (bei „App“: die Copilot-App, falls sie läuft)
+        var icon = t == Target.App ? CopilotAppIcon() : AppIcons.ForExe(AppIcons.ExePath(pid));
+        if (icon != _icon) { _icon = icon; _target = (Target)(-1); }   // erzwingt neues Bild
         if (t == Target.App) { _lastWindow = IntPtr.Zero; SetState(t, null); return; }
         // Suche/Zustand auf dem UI-Automation-Thread; neue Fenster werden einmal durchsucht
         _worker.Post(() =>
@@ -165,6 +169,17 @@ public static class CopilotControlPlugin
             if (hwnd != _lastWindow) { _lastWindow = hwnd; _desktop.Button(hwnd, t); }
             SetState(t, _desktop.PaneOpen(hwnd));
         });
+    }
+
+    static string? _appIcon;
+    static long _appIconAt = -100_000;
+
+    /// <summary>Symbol der Copilot-App (alle 10 s neu nachsehen, ob sie läuft).</summary>
+    static string? CopilotAppIcon()
+    {
+        if (Environment.TickCount64 - _appIconAt < 10_000) return _appIcon;
+        _appIconAt = Environment.TickCount64;
+        return _appIcon = AppIcons.ForExe(AppIcons.ExePathOf(Targets.AppProcesses)) ?? _appIcon;
     }
 
     static void SetState(Target t, bool? open)
@@ -178,7 +193,7 @@ public static class CopilotControlPlugin
 
     static void UpdateKey(string ctx)
     {
-        var img = KeyImages.DataUrl(KeyView.For(_target, _paneOpen, SettingsOf(ctx)));
+        var img = KeyImages.DataUrl(KeyView.For(_target, _paneOpen, SettingsOf(ctx), _icon));
         lock (Lock) { if (!Contexts.TryGetValue(ctx, out var c) || c.Image == img) return; c.Image = img; }
         Send(new JsonObject { ["event"] = "setImage", ["context"] = ctx, ["payload"] = new JsonObject { ["image"] = img, ["target"] = 0 } });
     }

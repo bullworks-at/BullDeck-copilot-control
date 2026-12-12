@@ -18,11 +18,14 @@ public sealed record KeySettings(bool MinimizeApp, string AppUri)
     }
 }
 
-/// <summary>Was die Taste zeigt: oben Anzeigetext bzw. „Copilot“, Mitte Symbol, unten das Ziel.</summary>
-public sealed record KeyView(string Caption, string Target, bool? PaneOpen)
+/// <summary>
+/// Was die Taste zeigt: oben Anzeigetext bzw. „Copilot“, darunter groß das Symbol des Programms,
+/// auf das der nächste Druck wirkt (<paramref name="Icon"/> = PNG-Data-URL; null = eigenes Funkel-Symbol).
+/// </summary>
+public sealed record KeyView(string Caption, string Target, bool? PaneOpen, string? Icon = null)
 {
-    public static KeyView For(Target t, bool? paneOpen, KeySettings s) =>
-        new(s.Title.Length > 0 ? s.Title : "Copilot", Targets.Label(t), Targets.IsOffice(t) || t == CopilotControl.Target.Edge ? paneOpen : null);
+    public static KeyView For(Target t, bool? paneOpen, KeySettings s, string? icon = null) =>
+        new(s.Title.Length > 0 ? s.Title : "Copilot", Targets.Label(t), Targets.IsOffice(t) || t == CopilotControl.Target.Edge ? paneOpen : null, icon);
 }
 
 /// <summary>Tastenbild als SVG (144×144), ohne Hintergrund – die Tastenfarbe aus BullDeck bleibt sichtbar.</summary>
@@ -40,9 +43,10 @@ public static class KeyImages
         bool open = v.PaneOpen == true;
         var sb = new StringBuilder("<svg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'>");
         sb.Append(Text(Fit(v.Caption, 14), 72, 25, 19, Muted, "600"));
-        sb.Append("<g transform='translate(42.5 31) scale(2.45)'>").Append(Sparkle(open ? Accent : Fg)).Append("</g>");
-        sb.Append(Text(Fit(v.Target, 12), 72, 128, 21, Fg, "700"));
-        if (open) sb.Append("<rect x='40' y='134' width='64' height='5' rx='2.5' fill='").Append(Accent).Append("'/>");
+        // Programmsymbol (aus der .exe gelesen) groß in der Mitte; ohne Symbol das eigene Funkel-Symbol
+        if (v.Icon != null) sb.Append("<image x='32' y='38' width='80' height='80' href='").Append(v.Icon).Append("'/>");
+        else sb.Append("<g transform='translate(36 38) scale(3)'>").Append(Sparkle(open ? Accent : Fg)).Append("</g>");
+        if (open) sb.Append("<rect x='40' y='128' width='64' height='6' rx='3' fill='").Append(Accent).Append("'/>");
         return sb.Append("</svg>").ToString();
     }
 

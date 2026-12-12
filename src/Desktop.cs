@@ -32,16 +32,19 @@ public sealed class Desktop
     readonly Dictionary<IntPtr, long> _nudged = new();
 
     /// <summary>Aktives Hauptfenster und sein Prozessname.</summary>
-    public static (IntPtr hwnd, string process) Foreground()
+    public static (IntPtr hwnd, string process) Foreground() { var f = ForegroundEx(); return (f.hwnd, f.process); }
+
+    /// <summary>Aktives Hauptfenster, Prozessname und Prozess-ID.</summary>
+    public static (IntPtr hwnd, string process, int pid) ForegroundEx()
     {
         var h = GetForegroundWindow();
-        if (h == IntPtr.Zero) return (IntPtr.Zero, "");
+        if (h == IntPtr.Zero) return (IntPtr.Zero, "", 0);
         var root = GetAncestor(h, GA_ROOT);
         if (root != IntPtr.Zero) h = root;
         GetWindowThreadProcessId(h, out var pid);
-        try { using var p = Process.GetProcessById((int)pid); return (h, p.ProcessName); }
-        catch (ArgumentException) { return (h, ""); }
-        catch (InvalidOperationException) { return (h, ""); }
+        try { using var p = Process.GetProcessById((int)pid); return (h, p.ProcessName, (int)pid); }
+        catch (ArgumentException) { return (h, "", (int)pid); }
+        catch (InvalidOperationException) { return (h, "", (int)pid); }
     }
 
     /// <summary>Chromium/WebView2 baut den Bedienungshilfen-Baum erst nach WM_GETOBJECT auf.</summary>
