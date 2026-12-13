@@ -102,16 +102,10 @@ interface IUIAutomationInvokePattern { void Invoke(); }
 [ComImport, Guid("94cf8058-9b8d-4ab9-8bfd-4cd0a33c8c70"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 interface IUIAutomationTogglePattern { void Toggle(); int CurrentToggleState { get; } }
 
-[ComImport, Guid("619be086-1f4e-4ee4-bafa-210128738730"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-interface IUIAutomationExpandCollapsePattern { void Expand(); void Collapse(); }
-
 static class UiaIds
 {
-    public const int AutomationIdProperty = 30011;
     public const int InvokePattern = 10000;
-    public const int ExpandCollapsePattern = 10005;
     public const int TogglePattern = 10015;
     public const int ScopeDescendants = 4;
-    public const int EditControl = 50004, DocumentControl = 50030;
     public const int ButtonControl = 50000, MenuItemControl = 50011, ListItemControl = 50007, SplitButtonControl = 50031, TabItemControl = 50019;
 }
