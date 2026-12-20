@@ -8,3 +8,4 @@ Eine Copilot-Taste. Kennung `com.github.bullworks-at.copilotcontrol` (Aktion `.t
 - Beschriftungen nicht an allen Office-Versionen verifiziert – bei Problemen `CopilotControl.exe probe [--all]` und `Targets.ButtonNames` anpassen.
 - Tastenbild: Programmsymbol des Ziels, zur Laufzeit aus der .exe gelesen (`AppIcons`, PrivateExtractIcons → eigener PNG-Schreiber). Office-/Edge-/Copilot-Symbole nie ins Repo; ohne Symbol das eigene Funkel-Symbol. Kein Programmname auf der Taste.
 - Tests: `tests/CopilotControl.Tests` (`test.bat`).
+- Hochladen und Release: `push.bat` (dieselbe Datei in allen BullDeck-Repos; Beschreibung in `bulldeck\CLAUDE.md`).
