@@ -34,11 +34,23 @@ CopilotControl.exe probe --all    (alle Schaltflächen)
 
 Danach innerhalb von 5 Sekunden in das zu prüfende Programm klicken. Das Ergebnis steht in `copilot-probe.log` neben dem Programm. Protokoll: `%LOCALAPPDATA%\bullworks-at\CopilotControl\copilot-control.log`.
 
+## Installieren
+
+- **Mit dem BullDeck-Setup:** [BullDeck-Setup.exe](https://github.com/bullworks-at/bulldeck/releases/latest/download/BullDeck-Setup.exe) ausführen und „Copilot Control“ in der Plugin-Liste anhaken. Ist BullDeck schon installiert, das Setup einfach nochmal ausführen; das bringt auch die Plugins auf den neuesten Stand.
+- **Von Hand:** `CopilotControl-<version>.streamDeckPlugin` unter [Releases](https://github.com/bullworks-at/BullDeck-copilot-control/releases) herunterladen und ins BullDeck-Fenster ziehen. Bei installierter Stream-Deck-App genügt ein Doppelklick.
+
 ## Bauen und testen
 
-- **Mit BullDeck:** Liegt dieses Repository neben `BullDeck`, baut `build.bat` von BullDeck es gleich mit.
-- **Als Paket:** `pack.ps1` erzeugt `out\CopilotControl-<Version>.streamDeckPlugin` (in BullDeck über „Plugins verwalten …“ importieren).
-- **Tests:** `test.bat` (Zuordnung der Programme, Erkennung der Schaltfläche, Tastenbild).
+```
+dotnet publish CopilotControl.csproj -c Release -o out/com.github.bullworks-at.copilotcontrol.sdPlugin
+dotnet test tests/CopilotControl.Tests/CopilotControl.Tests.csproj
+```
+
+- `pack.ps1` baut und verpackt das Plugin als `.streamDeckPlugin`, `test.bat` führt die Tests aus.
+- Liegt dieses Repository neben BullDeck (`..\BullDeck-copilot-control`), baut `build.bat` von BullDeck das Plugin gleich mit.
+- `push.bat` lädt Änderungen hoch, erhöht auf Wunsch die Version und bietet danach an, ein Release zu veröffentlichen. Für jedes veröffentlichte Release laufen auf GitHub die Tests, und das Paket wird angehängt.
+
+Die Tests prüfen die Zuordnung der Programme, die Erkennung der Schaltfläche und das Tastenbild.
 
 ## Lizenz
 
