@@ -42,10 +42,9 @@ public static class KeyImages
     {
         bool open = v.PaneOpen == true;
         var sb = new StringBuilder("<svg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'>");
-        sb.Append(Text(Fit(v.Caption, 14), 72, 25, 19, Muted, "600"));
-        // Programmsymbol (aus der .exe gelesen) groß in der Mitte; ohne Symbol das eigene Funkel-Symbol
-        if (v.Icon != null) sb.Append("<image x='32' y='38' width='80' height='80' href='").Append(v.Icon).Append("'/>");
-        else sb.Append("<g transform='translate(36 38) scale(3)'>").Append(Sparkle(open ? Accent : Fg)).Append("</g>");
+        // Keine Beschriftung oben. Programmsymbol (aus der .exe gelesen) groß in der Mitte, wie ein Icon bei „Programm/Befehl starten“; ohne Symbol das eigene Funkel-Symbol
+        if (v.Icon != null) sb.Append("<image x='23' y='23' width='98' height='98' href='").Append(v.Icon).Append("'/>");
+        else sb.Append("<g transform='translate(23 23) scale(4.0833)'>").Append(Sparkle(open ? Accent : Fg)).Append("</g>");
         if (open) sb.Append("<rect x='40' y='128' width='64' height='6' rx='3' fill='").Append(Accent).Append("'/>");
         return sb.Append("</svg>").ToString();
     }
