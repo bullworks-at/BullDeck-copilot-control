@@ -83,7 +83,7 @@ public class ViewTests
         XElement.Parse(svg);
         Assert.Contains(url, svg);
         Assert.DoesNotContain(">Word<", svg);
-        Assert.Contains(">Copilot<", svg);
+        Assert.DoesNotContain(">Copilot<", svg);   // keine Beschriftung oben
     }
 
     [Fact]
@@ -91,7 +91,7 @@ public class ViewTests
     {
         var open = KeyImages.Svg(new KeyView("A&B", "Word", true));
         XElement.Parse(open);
-        Assert.Contains("A&amp;B", open);
+        Assert.DoesNotContain("A&amp;B", open);
         Assert.Contains("#56B4E9", open);
         var closed = KeyImages.Svg(new KeyView("Copilot", "App", null));
         Assert.DoesNotContain("#56B4E9", closed);
