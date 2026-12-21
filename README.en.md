@@ -4,6 +4,8 @@
 
 A plugin in the **Stream Deck plugin format** for [BullDeck](https://github.com/bullworks-at/bulldeck): **one key for Copilot** that adapts to the active program.
 
+**Windows only** (10/11).
+
 | Active program | One key press |
 |---|---|
 | Word, Excel, PowerPoint, OneNote | shows or hides the Copilot pane |
