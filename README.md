@@ -4,6 +4,8 @@
 
 Ein Plugin im **Stream-Deck-Plugin-Format** für [BullDeck](https://github.com/bullworks-at/bulldeck): **eine Taste für Copilot**, die sich nach dem gerade aktiven Programm richtet.
 
+**Läuft nur unter Windows** (10/11).
+
 | Aktives Programm | Ein Druck auf die Taste |
 |---|---|
 | Word, Excel, PowerPoint, OneNote | blendet den Copilot-Bereich ein bzw. aus |
