@@ -54,6 +54,10 @@ dotnet test tests/CopilotControl.Tests/CopilotControl.Tests.csproj
 
 The tests check the program mapping, the button detection and the key image.
 
+## Privacy
+
+The plugin **collects no data**, contains no statistics or telemetry and **transmits nothing** – neither to me (the developer, bullworks-at) nor to any other web service. It only operates the Copilot buttons or the Copilot app on your PC.
+
 ## License
 
 PolyForm Strict 1.0.0 – see [LICENSE](LICENSE), © 2026 bullworks-at. Noncommercial use is permitted; modifying and redistributing are not.

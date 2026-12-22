@@ -54,6 +54,10 @@ dotnet test tests/CopilotControl.Tests/CopilotControl.Tests.csproj
 
 Die Tests prüfen die Zuordnung der Programme, die Erkennung der Schaltfläche und das Tastenbild.
 
+## Datenschutz
+
+Das Plugin **sammelt keine Daten**, enthält keine Statistik oder Telemetrie und **überträgt nichts** – weder an mich (den Entwickler, bullworks-at) noch an irgendeinen anderen Web-Dienst. Es bedient nur die Copilot-Schaltflächen bzw. die Copilot-App auf deinem PC.
+
 ## Lizenz
 
 PolyForm Strict 1.0.0 – siehe [LICENSE](LICENSE), © 2026 bullworks-at. Nutzung für nicht-kommerzielle Zwecke erlaubt; Verändern und Weitergeben nicht.
