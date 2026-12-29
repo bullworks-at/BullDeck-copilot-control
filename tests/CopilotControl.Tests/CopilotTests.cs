@@ -49,6 +49,18 @@ public class TargetTests
     [InlineData("Über Copilot")]
     [InlineData("Start")]
     public void Ignores_other_copilot_entries(string name) => Assert.DoesNotMatch(Targets.ButtonNames, name);
+
+    [Theory]
+    [InlineData("Nachricht an Copilot")]
+    [InlineData("Message Copilot")]
+    [InlineData("Frag Copilot")]
+    [InlineData("Ask anything")]
+    public void Copilot_input_names(string name) => Assert.Matches(Targets.InputNames, name);
+
+    [Theory]
+    [InlineData("Dokument1 - Word")]
+    [InlineData("Seitenleiste")]
+    public void Ignores_other_inputs(string name) => Assert.DoesNotMatch(Targets.InputNames, name);
 }
 
 public class ViewTests
@@ -96,5 +108,27 @@ public class ViewTests
         var closed = KeyImages.Svg(new KeyView("Copilot", "App", null));
         Assert.DoesNotContain("#56B4E9", closed);
         Assert.DoesNotContain("<rect width='144'", closed);
+    }
+
+    [Fact]
+    public void Dictate_and_send_keys()
+    {
+        var idle = KeyImages.DictateSvg(false, "");
+        XElement.Parse(idle);
+        Assert.Contains(">Diktat<", idle);
+        Assert.DoesNotContain("#C62828", idle);
+        var on = KeyImages.DictateSvg(true, "");
+        XElement.Parse(on);
+        Assert.Contains("#C62828", on);
+        Assert.Contains(">hört zu<", on);
+        var send = KeyImages.SendSvg("");
+        XElement.Parse(send);
+        Assert.Contains(">Senden<", send);
+        var na = KeyImages.DictateUnavailableSvg();
+        XElement.Parse(na);
+        Assert.Contains(">verfügbar<", na);
+        var clear = KeyImages.ClearSvg("");
+        XElement.Parse(clear);
+        Assert.Contains(">Löschen<", clear);
     }
 }

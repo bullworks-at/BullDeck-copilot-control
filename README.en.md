@@ -36,6 +36,16 @@ CopilotControl.exe probe --all    (all buttons)
 
 Then click into the program to check within 5 seconds. The result is written to `copilot-probe.log` next to the program. Log: `%LOCALAPPDATA%\bullworks-at\CopilotControl\copilot-control.log`.
 
+## Dictation from the tablet and Send
+
+Two more actions (BullDeck with a connected tablet running the BullDeck app only):
+
+- **Dictation from the tablet:** hold the key and speak at the tablet, release to finish. The recognized text is typed into the Copilot input field of the program you are working in (also the Copilot app). Settings: language and whether to send right away. The key is red while listening. If the tablet cannot dictate (no microphone or speech recognition, older app), the key shows "nicht verfügbar" (not available).
+- **Send:** submits the Copilot input (Enter).
+- **Delete:** cancels a running dictation (nothing is inserted) or afterwards removes the last dictated text that has not been sent yet.
+
+Speech recognition runs on the tablet; with the offline language pack installed there, without any internet. The input field is located via UI Automation (labels not verified on all versions); if it is not found, the text is typed where the cursor is.
+
 ## Install
 
 - **With the BullDeck setup:** run [BullDeck-Setup.exe](https://github.com/bullworks-at/bulldeck/releases/latest/download/BullDeck-Setup.exe) and tick "Copilot Control" in the plugin list. If BullDeck is already installed, just run the setup again; it also updates the plugins.
@@ -55,6 +65,8 @@ dotnet test tests/CopilotControl.Tests/CopilotControl.Tests.csproj
 The tests check the program mapping, the button detection and the key image.
 
 ## Privacy
+
+For dictation the plugin only receives the recognized text from BullDeck; the audio stays on the tablet.
 
 The plugin **collects no data**, contains no statistics or telemetry and **transmits nothing** – neither to me (the developer, bullworks-at) nor to any other web service. It only operates the Copilot buttons or the Copilot app on your PC.
 

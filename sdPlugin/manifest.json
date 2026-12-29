@@ -3,7 +3,7 @@
   "Version": "1.0.5.0",
   "Author": "bullworks-at",
   "URL": "https://github.com/bullworks-at/BullDeck-copilot-control",
-  "Description": "Eine Taste für Copilot: in Word, Excel, PowerPoint, Outlook, OneNote und Edge den Copilot-Bereich ein- und ausblenden, sonst die Copilot-App öffnen. Kein Produkt von Microsoft. Nur für Windows.",
+  "Description": "Eine Taste für Copilot: in Word, Excel, PowerPoint, Outlook, OneNote und Edge den Copilot-Bereich ein- und ausblenden, sonst die Copilot-App öffnen. Dazu Diktat vom Tablet und Senden. Kein Produkt von Microsoft. Nur für Windows.",
   "Icon": "imgs/plugin",
   "Category": "Copilot Control",
   "CategoryIcon": "imgs/plugin",
@@ -15,6 +15,15 @@
   "Actions": [
     { "UUID": "com.github.bullworks-at.copilotcontrol.toggle", "Name": "Copilot", "Icon": "imgs/copilot",
       "Tooltip": "Office/Edge aktiv: Copilot-Bereich ein/aus; sonst Copilot-App öffnen", "Controllers": [ "Keypad" ],
+      "States": [ { "Image": "imgs/key-copilot", "ShowTitle": false } ] },
+    { "UUID": "com.github.bullworks-at.copilotcontrol.dictate", "Name": "Diktat vom Tablet", "Icon": "imgs/copilot", "BullDeckRequires": [ "dictation" ],
+      "Tooltip": "Gedrückt halten und am Tablet sprechen – der Text landet im Copilot-Eingabefeld (nur BullDeck mit Tablet)", "Controllers": [ "Keypad" ],
+      "States": [ { "Image": "imgs/key-copilot", "ShowTitle": false } ] },
+    { "UUID": "com.github.bullworks-at.copilotcontrol.clear", "Name": "Löschen", "Icon": "imgs/copilot",
+      "Tooltip": "Laufendes Diktat abbrechen bzw. zuletzt diktierten Text wieder entfernen", "Controllers": [ "Keypad" ],
+      "States": [ { "Image": "imgs/key-copilot", "ShowTitle": false } ] },
+    { "UUID": "com.github.bullworks-at.copilotcontrol.send", "Name": "Senden", "Icon": "imgs/copilot",
+      "Tooltip": "Copilot-Eingabe abschicken (Enter)", "Controllers": [ "Keypad" ],
       "States": [ { "Image": "imgs/key-copilot", "ShowTitle": false } ] }
   ]
 }

@@ -11,6 +11,7 @@
 </style>
 </head>
 <body>
+<div id="toggleOpts">
 <div class="f">
   <div class="help">Ist <b>Word, Excel, PowerPoint, Outlook</b> (klassisch oder neu), <b>OneNote</b> oder <b>Edge</b> aktiv, blendet die Taste dort den Copilot-Bereich ein bzw. aus. Bei jedem anderen Programm öffnet sie die Copilot-App. Unten auf der Taste steht, wohin der nächste Druck wirkt.</div>
 </div>
@@ -26,18 +27,62 @@
   <input id="appUri" placeholder="ms-copilot:">
   <div class="help">Leer lassen für die normale Copilot-App. Für eine andere App deren Programmpfad oder Startadresse eintragen.</div>
 </div>
+</div>
+<div id="dictOpts" hidden>
+<div class="f">
+  <div class="help">Taste <b>gedrückt halten</b> und am Tablet sprechen, loslassen beendet. Der erkannte Text wird in das Copilot-Eingabefeld des Programms getippt, in dem du gerade arbeitest. Die Spracherkennung läuft am Tablet (ohne Internet, wenn dort das Offline-Sprachpaket installiert ist). Funktioniert nur mit BullDeck und einem verbundenen Tablet.</div>
+</div>
+<div class="f">
+  <label class="l" for="lang">Sprache</label>
+  <select id="lang">
+    <option value="">Wie am Tablet eingestellt</option>
+    <option value="de-DE">Deutsch (Deutschland)</option>
+    <option value="de-AT">Deutsch (Österreich)</option>
+    <option value="en-US">Englisch (USA)</option>
+    <option value="en-GB">Englisch (Großbritannien)</option>
+  </select>
+</div>
+<div class="f">
+  <label class="l" for="autoSend">Nach dem Diktat</label>
+  <select id="autoSend">
+    <option value="">Nur einfügen (mit der Taste „Senden“ abschicken)</option>
+    <option value="1">Einfügen und sofort senden</option>
+  </select>
+</div>
+</div>
+<div id="clearOpts" hidden>
+<div class="f">
+  <div class="help">Während eines Diktats: bricht es ab, nichts wird eingefügt. Danach: entfernt den zuletzt diktierten Text wieder aus dem Copilot-Eingabefeld (solange er nicht gesendet wurde).</div>
+</div>
+</div>
+<div id="sendOpts" hidden>
+<div class="f">
+  <div class="help">Schickt die Eingabe im Copilot-Bereich ab (Enter) – z. B. nach einem Diktat.</div>
+</div>
+</div>
 <script>
 let ws, ctx, settings = {};
 const $ = id => document.getElementById(id);
 const save = () => ws.send(JSON.stringify({ event: "setSettings", context: ctx, payload: settings }));
-function fill() { $("appPress").value = settings.appPress || "minimize"; $("appUri").value = settings.appUri || ""; }
+function fill() {
+  $("appPress").value = settings.appPress || "minimize"; $("appUri").value = settings.appUri || "";
+  $("lang").value = settings.lang || ""; $("autoSend").value = settings.autoSend || "";
+}
+$("lang").onchange = e => { settings.lang = e.target.value; save(); };
+$("autoSend").onchange = e => { settings.autoSend = e.target.value; save(); };
 $("appPress").onchange = e => { settings.appPress = e.target.value; save(); };
 $("appUri").onchange = e => { settings.appUri = e.target.value.trim(); save(); };
 
 // Wird von Stream Deck / OpenDeck / BullDeck aufgerufen
 function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
   ctx = uuid;
-  settings = JSON.parse(actionInfo).payload.settings || {};
+  const ai = JSON.parse(actionInfo);
+  settings = ai.payload.settings || {};
+  const kind = (ai.action || "").split(".").pop();
+  $("toggleOpts").hidden = kind === "dictate" || kind === "send" || kind === "clear";
+  $("clearOpts").hidden = kind !== "clear";
+  $("dictOpts").hidden = kind !== "dictate";
+  $("sendOpts").hidden = kind !== "send";
   fill();
   ws = new WebSocket("ws://127.0.0.1:" + port);
   ws.onopen = () => ws.send(JSON.stringify({ event: registerEvent, uuid }));

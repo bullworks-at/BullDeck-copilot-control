@@ -128,6 +128,40 @@ public sealed class Desktop
         catch (InvalidCastException) { return null; }
     }
 
+    /// <summary>
+    /// Eingabefeld von Copilot im Fenster suchen und hineinsetzen (Fokus). false = nicht gefunden –
+    /// dann bleibt der Fokus, wo er ist (z. B. schon im Copilot-Feld).
+    /// </summary>
+    public bool FocusInput(IntPtr hwnd, Target target)
+    {
+        if (hwnd == IntPtr.Zero || !IsWindow(hwnd)) return false;
+        if (Targets.IsChromium(target) || target == Target.App) { Nudge(hwnd); Thread.Sleep(100); }
+        IUIAutomationElementArray? all;
+        try { all = Uia.ElementFromHandle(hwnd).FindAll(UiaIds.ScopeDescendants, Uia.CreateTrueCondition()); }
+        catch (COMException) { return false; }
+        catch (InvalidCastException) { return false; }
+        if (all == null) return false;
+        int n;
+        try { n = all.Length; } catch (COMException) { return false; }
+        IUIAutomationElement? edit = null;
+        for (int i = 0; i < n && edit == null; i++)
+        {
+            try
+            {
+                var el = all.GetElement(i);
+                var type = el.CurrentControlType;
+                if (type is not (UiaIds.EditControl or UiaIds.DocumentControl)) continue;
+                var name = el.CurrentName ?? "";
+                // In der Copilot-App ist das einzige Eingabefeld gemeint, auch ohne passende Beschriftung
+                if (Targets.InputNames.IsMatch(name) || (target == Target.App && type == UiaIds.EditControl)) edit = el;
+            }
+            catch (COMException) { }
+        }
+        if (edit == null) { Log.Debug($"Copilot-Eingabefeld in {Targets.Label(target)} nicht gefunden"); return false; }
+        try { edit.SetFocus(); Thread.Sleep(80); return true; }
+        catch (COMException e) { Log.Debug("Eingabefeld: " + e.Message); return false; }
+    }
+
     /// <summary>Ist der Copilot-Bereich offen? null = nicht feststellbar. Sucht nicht neu (nur gespeicherte Schaltfläche).</summary>
     public bool? PaneOpen(IntPtr hwnd)
     {

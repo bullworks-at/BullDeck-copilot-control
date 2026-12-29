@@ -55,6 +55,12 @@ public static class WindowFocus
     public static bool Activate(string[] processNames, string? titleContains = null)
     {
         var h = Find(processNames, titleContains);
+        return h != IntPtr.Zero && Activate(h);
+    }
+
+    /// <summary>Bestimmtes Fenster nach vorne holen (z. B. das, in dem ein Diktat begonnen wurde).</summary>
+    public static bool Activate(IntPtr h)
+    {
         if (h == IntPtr.Zero) return false;
         ShowWindow(h, IsIconic(h) ? SW_RESTORE : SW_SHOW);
         if (GetForegroundWindow() == h) return true;

@@ -44,7 +44,7 @@ interface IUIAutomationCondition { }
 [ComImport, Guid("d22108aa-8ac5-49a5-837b-37bbb3d7591e"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 interface IUIAutomationElement
 {
-    void _SetFocus();
+    void SetFocus();
     void _GetRuntimeId();
     [return: MarshalAs(UnmanagedType.Interface)]
     IUIAutomationElement? FindFirst(int scope, IUIAutomationCondition condition);
@@ -107,5 +107,6 @@ static class UiaIds
     public const int InvokePattern = 10000;
     public const int TogglePattern = 10015;
     public const int ScopeDescendants = 4;
+    public const int EditControl = 50004, DocumentControl = 50030;
     public const int ButtonControl = 50000, MenuItemControl = 50011, ListItemControl = 50007, SplitButtonControl = 50031, TabItemControl = 50019;
 }

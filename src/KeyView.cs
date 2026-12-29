@@ -49,6 +49,51 @@ public static class KeyImages
         return sb.Append("</svg>").ToString();
     }
 
+    /// <summary>Diktat-Taste: Mikrofon; hört zu = roter Hintergrund und „hört zu“ (wie im Plugin Dictation).</summary>
+    public static string DictateSvg(bool listening, string caption)
+    {
+        const string c = Fg;
+        var sb = new StringBuilder("<svg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'>");
+        if (listening) sb.Append("<rect width='144' height='144' fill='#C62828'/>");
+        sb.Append("<g transform='translate(42 22) scale(2.5)' fill='none' stroke='").Append(c).Append("' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>")
+          .Append("<rect x='8' y='2' width='8' height='13' rx='4'/><path d='M4 11a8 8 0 0 0 16 0M12 19v3'/></g>");
+        sb.Append(Text(listening ? "hört zu" : Fit(caption.Length > 0 ? caption : "Diktat", 12), 72, 126, 20, listening ? Fg : Muted, "600"));
+        return sb.Append("</svg>").ToString();
+    }
+
+    /// <summary>Diktat-Taste, wenn das Tablet nicht diktieren kann: durchgestrichenes Mikrofon und „nicht verfügbar“.</summary>
+    public static string DictateUnavailableSvg()
+    {
+        var sb = new StringBuilder("<svg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'>");
+        sb.Append("<g transform='translate(42 14) scale(2.5)' fill='none' stroke='").Append(Muted).Append("' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>")
+          .Append("<rect x='8' y='2' width='8' height='13' rx='4'/><path d='M4 11a8 8 0 0 0 16 0M12 19v3M3 3l18 18'/></g>");
+        sb.Append(Text("nicht", 72, 112, 19, Muted, "600"));
+        sb.Append(Text("verfügbar", 72, 134, 19, Muted, "600"));
+        return sb.Append("</svg>").ToString();
+    }
+
+    /// <summary>Senden-Taste: Papierflieger und „Senden“.</summary>
+    public static string SendSvg(string caption)
+    {
+        var sb = new StringBuilder("<svg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'>");
+        sb.Append("<g transform='translate(40 20) scale(2.6)' fill='none' stroke='").Append(Fg).Append("' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'>")
+          .Append("<path d='M3 11.5L21 3l-5.5 18-4-7.5z'/><path d='M11.5 13.5L21 3'/></g>");
+        sb.Append(Text(Fit(caption.Length > 0 ? caption : "Senden", 12), 72, 126, 20, Muted, "600"));
+        return sb.Append("</svg>").ToString();
+    }
+
+    /// <summary>Löschen-Taste: Rücktaste mit Kreuz und „Löschen“.</summary>
+    public static string ClearSvg(string caption)
+    {
+        var sb = new StringBuilder("<svg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'>");
+        sb.Append("<g transform='translate(40 22) scale(2.6)' fill='none' stroke='").Append(Fg).Append("' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'>")
+          .Append("<path d='M8 5h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8l-6-7z'/><path d='M11 9l6 6M17 9l-6 6'/></g>");
+        sb.Append(Text(Fit(caption.Length > 0 ? caption : "Löschen", 12), 72, 126, 20, Muted, "600"));
+        return sb.Append("</svg>").ToString();
+    }
+
+    public static string DataUrl(string svg) => "data:image/svg+xml;base64," + Convert.ToBase64String(Encoding.UTF8.GetBytes(svg));
+
     public static string DataUrl(KeyView v) => "data:image/svg+xml;base64," + Convert.ToBase64String(Encoding.UTF8.GetBytes(Svg(v)));
 
     static string Text(string s, float x, float y, float size, string color, string weight) =>
